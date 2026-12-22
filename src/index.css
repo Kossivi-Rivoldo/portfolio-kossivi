@@ -14,8 +14,8 @@
   --accent2: #ff6584;
   --accent3: #43e97b;
   --text: #f0f0f8;
-  --text2: #9898b8;
-  --text3: #5a5a7a;
+  --text2: #b7b7cc;
+  --text3: #9292ad;
   --border: rgba(108, 99, 255, 0.15);
   --border2: rgba(255, 255, 255, 0.06);
   --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -52,10 +52,15 @@ body {
 
 a { color: inherit; text-decoration: none; }
 
+section { scroll-margin-top: var(--nav-h); }
+
+button, a, input, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
 img {
   max-width: 100%;
   display: block;
-  loading: lazy;
 }
 
 section {
@@ -82,24 +87,13 @@ section::after {
 
 .section-label {
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  font-weight: 800;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.section-label::before {
-  content: '';
   display: block;
-  width: 32px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
 }
 
 .section-heading {
@@ -158,6 +152,11 @@ section::after {
   transform: translateY(-2px);
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .tag {
   display: inline-block;
   padding: 4px 12px;
@@ -182,5 +181,17 @@ body::before {
 
 @media (max-width: 768px) {
   section { padding: 70px 0; }
+  .section-label { font-size: 0.95rem; }
   .section-heading { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

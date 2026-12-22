@@ -12,12 +12,12 @@ const skillGroups = [
   {
     key: 'backend',
     icon: '⚙️',
-    skills: ['Node.js', 'Express', 'Python', 'Django', 'Laravel', 'MongoDB', 'PostgreSQL', 'REST APIs']
+    skills: ['Python', 'Django', 'Laravel', 'MongoDB', 'PostgreSQL', 'REST APIs']
   },
   {
     key: 'tools',
     icon: '🛠',
-    skills: ['Git', 'GitHub', 'Docker', 'AWS', 'Webpack', 'Vite', 'Jest', 'Linux']
+    skills: ['Git', 'GitHub', 'Docker', 'AWS', 'Vite', 'Linux']
   }
 ]
 
@@ -61,7 +61,7 @@ export default function Skills() {
                 {group.skills.map((s, si) => (
                   <motion.span
                     key={s}
-                    className="tag"
+                    className={`tag${group.key === 'frontend' && s === 'Tailwind CSS' ? ' tag-wide' : ''}`}
                     initial={{ opacity: 0, scale: 0.8 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}

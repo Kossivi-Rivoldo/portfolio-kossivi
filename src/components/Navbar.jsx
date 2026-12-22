@@ -4,18 +4,34 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import './Navbar.css'
 
+const links = ['home', 'about', 'skills', 'projects', 'contact']
+
 export default function Navbar() {
   const { t, i18n } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
 
-  const links = ['home', 'about', 'skills', 'projects', 'contact']
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
     window.addEventListener('scroll', onScroll)
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = links
+      .map(id => document.getElementById(id))
+      .filter(Boolean)
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+      if (visible) setActive(visible.target.id)
+    }, { rootMargin: '-80px 0px -120px 0px', threshold: 0 })
+
+    sections.forEach(section => observer.observe(section))
+    return () => observer.disconnect()
   }, [])
 
   const scrollTo = (id) => {
@@ -36,10 +52,10 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
       <div className="nav-inner container">
-        <div className="nav-logo" onClick={() => scrollTo('home')}>
+        <button className="nav-logo" onClick={() => scrollTo('home')} type="button">
           <span className="logo-dot" />
-          <span>Kossivi<span className="logo-accent">.</span></span>
-        </div>
+          <span>Kossivi OUKPANDEYOBI</span>
+        </button>
 
         <ul className="nav-links">
           {links.map(link => (
@@ -61,7 +77,13 @@ export default function Navbar() {
           <button className="btn btn-primary nav-cta" onClick={() => scrollTo('contact')}>
             {t('nav.cta')}
           </button>
-          <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu">
+          <button
+            className="menu-btn"
+            onClick={() => setOpen(!open)}
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -70,6 +92,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             className="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}

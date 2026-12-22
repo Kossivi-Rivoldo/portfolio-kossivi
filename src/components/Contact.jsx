@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Send, CheckCircle, MessageCircle } from 'lucide-react'
-import { GithubIcon, LinkedInIcon, FacebookIcon } from './Icons'
+import BootstrapIcon from './BootstrapIcon'
 import './Contact.css'
 
 export default function Contact() {
@@ -19,9 +18,9 @@ export default function Contact() {
   }
 
   const contactInfo = [
-    { icon: <Mail size={18} />, label: t('contact.info_email'), value: 'kossivirivoldo@gmail.com', href: 'mailto:kossivirivoldo@gmail.com', sub: t('contact.info_response') },
-    { icon: <Phone size={18} />, label: t('contact.info_phone'), value: '+229 01 50 86 65 93', href: 'tel:+22901508665 93', sub: t('contact.info_hours') },
-    { icon: <MapPin size={18} />, label: t('contact.info_location'), value: t('contact.info_location_val'), href: null, sub: t('contact.info_available') },
+    { icon: 'envelope-fill', tone: 'email', label: t('contact.info_email'), value: 'kossivirivoldo@gmail.com', href: 'mailto:kossivirivoldo@gmail.com', sub: t('contact.info_response') },
+    { icon: 'telephone-fill', tone: 'phone', label: t('contact.info_phone'), value: '+229 01 50 86 65 93', href: 'tel:+22901508665 93', sub: t('contact.info_hours') },
+    { icon: 'geo-alt-fill', tone: 'location', label: t('contact.info_location'), value: t('contact.info_location_val'), href: null, sub: t('contact.info_available') },
   ]
 
   return (
@@ -50,7 +49,7 @@ export default function Contact() {
           >
             {status === 'sent' ? (
               <div className="form-success">
-                <CheckCircle size={48} color="var(--accent3)" />
+                <BootstrapIcon name="check-circle-fill" size={48} />
                 <h3>{t('contact.sent')}</h3>
                 <p>I'll get back to you within 24 hours.</p>
                 <button className="btn btn-outline" onClick={() => setStatus('idle')}>← Send another</button>
@@ -76,7 +75,7 @@ export default function Contact() {
                   <textarea id="message" name="message" rows="6" placeholder={t('contact.placeholder_message')} required value={form.message} onChange={handleChange} />
                 </div>
                 <motion.button type="submit" className="btn btn-primary" disabled={status === 'sending'} whileHover={{ y: -2, scale: 1.01 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.2 }}>
-                  <Send size={15} />
+                  <BootstrapIcon name="send-fill" size={15} />
                   {status === 'sending' ? t('contact.sending') : t('contact.send')}
                 </motion.button>
               </form>
@@ -101,7 +100,9 @@ export default function Contact() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, type: 'spring', stiffness: 140, damping: 18 }}
                 >
-                  <div className="info-icon">{info.icon}</div>
+                  <div className={`info-icon info-icon-${info.tone}`}>
+                    <BootstrapIcon name={info.icon} size={18} />
+                  </div>
                   <div>
                     <p className="info-label">{info.label}</p>
                     {info.href
@@ -117,17 +118,17 @@ export default function Contact() {
             <div className="contact-socials">
               <p className="social-label">{t('contact.follow')}</p>
               <div className="social-links">
-                <a href="https://wa.me/2290150866593" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="WhatsApp">
-                  <MessageCircle size={20} />
+                <a href="https://wa.me/2290150866593" target="_blank" rel="noopener noreferrer" className="social-btn social-btn-whatsapp" aria-label="WhatsApp">
+                  <BootstrapIcon name="whatsapp" />
                 </a>
-                <a href="https://www.linkedin.com/in/kossivi-oukpandeyobi-881b57356/" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="LinkedIn">
-                  <LinkedInIcon size={20} />
+                <a href="https://www.linkedin.com/in/kossivi-oukpandeyobi-881b57356/" target="_blank" rel="noopener noreferrer" className="social-btn social-btn-linkedin" aria-label="LinkedIn">
+                  <BootstrapIcon name="linkedin" />
                 </a>
-                <a href="https://github.com/Kossivi-Rivoldo" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="GitHub">
-                  <GithubIcon size={20} />
+                <a href="https://github.com/Kossivi-Rivoldo" target="_blank" rel="noopener noreferrer" className="social-btn social-btn-github" aria-label="GitHub">
+                  <BootstrapIcon name="github" />
                 </a>
-                <a href="https://www.facebook.com/kossivi.rivoldo.oukpandeyobi.2025" target="_blank" rel="noopener noreferrer" className="social-btn" aria-label="Facebook">
-                  <FacebookIcon size={20} />
+                <a href="https://www.facebook.com/kossivi.rivoldo.oukpandeyobi.2025" target="_blank" rel="noopener noreferrer" className="social-btn social-btn-facebook" aria-label="Facebook">
+                  <BootstrapIcon name="facebook" />
                 </a>
               </div>
             </div>

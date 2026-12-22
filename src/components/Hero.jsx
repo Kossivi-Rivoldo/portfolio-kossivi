@@ -1,7 +1,8 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import { ArrowDown, Sparkles } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
+import FrameworkIcon from './FrameworkIcon'
 import './Hero.css'
 
 const stagger = {
@@ -26,7 +27,7 @@ export default function Hero() {
 
   const stats = [
     { value: '9+', label: t('hero.stat_projects') },
-    { value: '5+', label: t('hero.stat_years') },
+    { value: '3', label: t('hero.stat_years') },
     { value: '✓', label: t('hero.stat_available') },
   ]
 
@@ -35,7 +36,6 @@ export default function Hero() {
       <div className="hero-bg">
         <div className="hero-orb hero-orb-1" />
         <div className="hero-orb hero-orb-2" />
-        <div className="hero-grid" />
       </div>
 
       <div className="container hero-inner">
@@ -46,8 +46,15 @@ export default function Hero() {
           animate="visible"
         >
           <motion.div variants={item} className="hero-badge">
-            <Sparkles size={14} />
-            <span>{t('hero.greeting')} Kossivi OUKPANDEYOBI</span>
+            <span className="hero-greeting-text">{t('hero.greeting')}</span>
+            <motion.span
+              className="hero-greeting-name"
+              initial={{ opacity: 0, y: 14, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Kossivi OUKPANDEYOBI
+            </motion.span>
           </motion.div>
 
           <motion.h1 variants={titleContainer} className="hero-title">
@@ -91,16 +98,25 @@ export default function Hero() {
             <div className="avatar-ring" />
             <div className="avatar-ring avatar-ring-2" />
             <div className="avatar-placeholder">
-              <img src="/images/profile.png" alt="Kossivi" />
+              <img src="/images/profile.png" alt="Portrait de Kossivi OUKPANDEYOBI" />
             </div>
             <div className="avatar-badge avatar-badge-1">
-              <span>⚡</span> React
+              <span className="framework-icon-wrap framework-icon-wrap-react">
+                <FrameworkIcon name="react" />
+              </span>
+              <span>React</span>
             </div>
             <div className="avatar-badge avatar-badge-2">
-              <span>🔥</span> Laravel
+              <span className="framework-icon-wrap framework-icon-wrap-laravel">
+                <FrameworkIcon name="laravel" />
+              </span>
+              <span>Laravel</span>
             </div>
             <div className="avatar-badge avatar-badge-3">
-              <span>🐍</span> Django
+              <span className="framework-icon-wrap framework-icon-wrap-django">
+                <FrameworkIcon name="django" />
+              </span>
+              <span>Django</span>
             </div>
           </motion.div>
         </motion.div>

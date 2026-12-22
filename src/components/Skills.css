@@ -64,11 +64,31 @@
 }
 
 .skill-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 
+.skill-tags .tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 4px;
+  font-size: 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.skill-tags .tag-wide {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 900px) {
-  .skills-grid { grid-template-columns: 1fr; gap: 16px; }
+  .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
 }

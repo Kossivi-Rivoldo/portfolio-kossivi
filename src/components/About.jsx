@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { Download, MessageSquare } from 'lucide-react'
+import cvUrl from '../../CV_Portfolio_Kossivi_Oukpandeyobi.pdf'
 import './About.css'
 
 const fadeUp = {
@@ -27,7 +28,7 @@ export default function About() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="about-img-wrap">
-            {<img src="/images/profil.png" alt="Kossivi" /> }
+            <img src="/images/profil.png" alt="Portrait de Kossivi OUKPANDEYOBI" loading="lazy" />
             {/* <div className="about-img-placeholder">
               <svg viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
                 <rect width="300" height="380" rx="20" fill="var(--surface)"/>
@@ -38,7 +39,7 @@ export default function About() {
               </svg>
             </div> */}
             <div className="about-card">
-              <span className="about-card-value">5+</span>
+              <span className="about-card-value">3</span>
               <span className="about-card-label">{t('hero.stat_years')}</span>
             </div>
             <div className="about-card about-card-2">
@@ -93,7 +94,7 @@ export default function About() {
               <MessageSquare size={16} />
               {t('about.cta')}
             </a>
-            <a href="/cv-kossivi-oukpandeyobi.pdf" download className="btn btn-outline">
+            <a href={cvUrl} download="CV_Portfolio_Kossivi_Oukpandeyobi.pdf" className="btn btn-outline">
               <Download size={16} />
               {t('about.download_cv')}
             </a>

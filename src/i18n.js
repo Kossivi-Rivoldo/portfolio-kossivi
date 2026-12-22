@@ -15,7 +15,7 @@ const resources = {
       hero: {
         greeting: "Hi, I'm",
         title: 'Full-Stack Web Developer',
-        subtitle: "I build fast, elegant, and scalable digital experiences — from pixel-perfect interfaces to robust backends.",
+        subtitle: "I build fast, elegant, and scalable digital experiences, from pixel-perfect interfaces to robust backends.",
         cta_projects: 'View my projects',
         cta_contact: 'Get in touch',
         stat_projects: 'Projects delivered',
@@ -25,8 +25,8 @@ const resources = {
       about: {
         title: 'About Me',
         heading: 'Crafting code that makes a difference',
-        p1: "I'm a full-stack web developer based in Parakou, Benin, with 5+ years of experience building digital products for NGOs, associations, and businesses. I care deeply about clean code, performance, and user experience.",
-        p2: "Beyond writing code, I understand the business side — I ask the right questions, propose innovative solutions, and deliver projects that create real value for their audiences.",
+        p1: "I'm a full-stack web developer based in Parakou, Benin, with 3 years of experience building digital products for NGOs, associations, and businesses. I care deeply about clean code, performance, and user experience.",
+        p2: "Beyond writing code, I understand the business side. I ask the right questions, propose innovative solutions, and deliver projects that create real value for their audiences.",
         cta: "Let's discuss your project",
         download_cv: 'Download CV',
         expertise: 'Core Expertise',
@@ -58,7 +58,7 @@ const resources = {
           {
             id: 'wadagni',
             title: 'Jeunesse WADAGNI NATIONAL',
-            desc: "A modern, interactive platform for Benin's WADAGNI youth movement — showcasing the organization's vision, pillars, and actions to engage and mobilize the younger generation.",
+            desc: "A modern, interactive platform for Benin's WADAGNI youth movement, showcasing the organization's vision, pillars, and actions to engage and mobilize the younger generation.",
             tech: ['Laravel', 'Tailwind CSS', 'JavaScript'],
             link: 'https://plateformejw.bj',
             github: null
@@ -66,7 +66,7 @@ const resources = {
           {
             id: 'busola',
             title: 'ONG BUSOLA',
-            desc: "Official website for BUSOLA NGO — serving as the primary communication channel for the organization's social and humanitarian initiatives.",
+            desc: "Official website for BUSOLA NGO, serving as the primary communication channel for the organization's social and humanitarian initiatives.",
             tech: ['Django', 'Python', 'CSS'],
             link: 'https://busolaong.com/',
             github: null
@@ -74,7 +74,7 @@ const resources = {
           {
             id: 'aed',
             title: 'ONG AED',
-            desc: 'Institutional platform for AED NGO — presenting their missions, actions, and projects to strengthen visibility and credibility with the public and partners.',
+            desc: 'Institutional platform for AED NGO, presenting their missions, actions, and projects to strengthen visibility and credibility with the public and partners.',
             tech: ['WordPress', 'PHP', 'CSS'],
             link: 'https://ongaed.com/',
             github: null
@@ -126,9 +126,9 @@ const resources = {
         cta: 'Travaillons ensemble'
       },
       hero: {
-        greeting: 'Bonjour, je suis',
+        greeting: 'Salut, je suis',
         title: 'Développeur Web Full-Stack',
-        subtitle: "Je crée des expériences digitales modernes, rapides et élégantes — des interfaces soignées aux backends robustes.",
+        subtitle: "Je crée des expériences digitales modernes, rapides et élégantes, avec des interfaces soignées et des backends robustes.",
         cta_projects: 'Voir mes projets',
         cta_contact: 'Me contacter',
         stat_projects: 'Projets réalisés',
@@ -138,8 +138,8 @@ const resources = {
       about: {
         title: 'À Propos',
         heading: 'Du code qui fait la différence',
-        p1: "Développeur web full-stack basé à Parakou, Bénin, avec plus de 5 ans d'expérience dans la création de produits digitaux pour des ONG, associations et entreprises. La qualité du code, la performance et l'expérience utilisateur sont au cœur de mon travail.",
-        p2: "Au-delà du code, je comprends les enjeux métiers — je pose les bonnes questions, propose des solutions innovantes et livre des projets qui créent de la vraie valeur pour leurs utilisateurs.",
+        p1: "Développeur web full-stack basé à Parakou, Bénin, avec 3 ans d'expérience dans la création de produits digitaux pour des ONG, associations et entreprises. La qualité du code, la performance et l'expérience utilisateur sont au cœur de mon travail.",
+        p2: "Au-delà du code, je comprends les enjeux métiers. Je pose les bonnes questions, propose des solutions innovantes et livre des projets qui créent de la vraie valeur pour leurs utilisateurs.",
         cta: 'Discutons de votre projet',
         download_cv: 'Télécharger le CV',
         expertise: 'Expertises principales',
@@ -171,7 +171,7 @@ const resources = {
           {
             id: 'wadagni',
             title: 'Jeunesse WADAGNI NATIONAL',
-            desc: "Une plateforme moderne et interactive pour le mouvement Jeunesse WADAGNI NATIONAL — présentant la vision, les piliers et les actions de l'organisation pour engager la jeunesse béninoise.",
+            desc: "Une plateforme moderne et interactive pour le mouvement Jeunesse WADAGNI NATIONAL, présentant la vision, les piliers et les actions de l'organisation pour engager la jeunesse béninoise.",
             tech: ['Laravel', 'Tailwind CSS', 'JavaScript'],
             link: 'https://plateformejw.bj',
             github: null
@@ -179,7 +179,7 @@ const resources = {
           {
             id: 'busola',
             title: 'ONG BUSOLA',
-            desc: "Site vitrine officiel de l'ONG BUSOLA — canal de communication principal pour les initiatives sociales et humanitaires de l'organisation.",
+            desc: "Site vitrine officiel de l'ONG BUSOLA, canal de communication principal pour les initiatives sociales et humanitaires de l'organisation.",
             tech: ['Django', 'Python', 'CSS'],
             link: 'https://busolaong.com/',
             github: null
@@ -187,7 +187,7 @@ const resources = {
           {
             id: 'aed',
             title: 'ONG AED',
-            desc: "Plateforme institutionnelle de l'ONG AED — présentant les missions, actions et projets pour renforcer la visibilité et la crédibilité auprès du public et des partenaires.",
+            desc: "Plateforme institutionnelle de l'ONG AED, présentant les missions, actions et projets pour renforcer la visibilité et la crédibilité auprès du public et des partenaires.",
             tech: ['WordPress', 'PHP', 'CSS'],
             link: 'https://ongaed.com/',
             github: null

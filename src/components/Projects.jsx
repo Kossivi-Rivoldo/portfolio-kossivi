@@ -15,11 +15,11 @@ const projectImages = {
 
 function ProjectPlaceholder({ title }) {
   const colors = {
-    wadagni: '#6c63ff',
-    busola: '#ff6584',
-    aed: '#43e97b',
+    wadagni: '108, 99, 255',
+    busola: '255, 101, 132',
+    aed: '67, 233, 123',
   }
-  const color = colors[title] || '#6c63ff'
+  const color = colors[title] || '108, 99, 255'
   return (
     <div className="project-img-placeholder" style={{ '--c': color }}>
       <span>{title.charAt(0).toUpperCase()}</span>

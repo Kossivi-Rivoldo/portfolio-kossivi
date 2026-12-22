@@ -151,19 +151,37 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(108, 99, 255, 0.12);
-  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.info-icon-email {
+  color: #ea4335;
+  background: rgba(234, 67, 53, 0.12);
+}
+
+.info-icon-phone {
+  color: #25d366;
+  background: rgba(37, 211, 102, 0.12);
+}
+
+.info-icon-location {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+}
+
+.form-success .bi {
+  color: var(--accent3);
+}
+
 .info-label {
-  font-size: 0.75rem;
-  color: var(--text3);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text2);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   margin-bottom: 4px;
 }
 
@@ -178,8 +196,8 @@
 a.info-value:hover { color: var(--accent); }
 
 .info-sub {
-  font-size: 0.78rem;
-  color: var(--text3);
+  font-size: 0.85rem;
+  color: var(--text2);
   margin-top: 4px;
 }
 
@@ -210,11 +228,34 @@ a.info-value:hover { color: var(--accent); }
   transition: all 0.2s ease;
 }
 
-.social-btn:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+.social-btn-whatsapp {
   color: #fff;
-  transform: translateY(-2px);
+  background: #25d366;
+  border-color: #25d366;
+}
+
+.social-btn-linkedin {
+  color: #fff;
+  background: #0a66c2;
+  border-color: #0a66c2;
+}
+
+.social-btn-github {
+  color: #171717;
+  background: #f0f0f8;
+  border-color: #f0f0f8;
+}
+
+.social-btn-facebook {
+  color: #fff;
+  background: #1877f2;
+  border-color: #1877f2;
+}
+
+.social-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 .available-badge {
